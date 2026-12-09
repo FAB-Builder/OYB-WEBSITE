@@ -37,7 +37,17 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 
 function getRequestError(error: unknown, fallback: string): string {
   if (axios.isAxiosError(error)) {
-    const payload = error.response?.data;
+    let payload = error.response?.data;
+    // Requests made with responseType "text" (OTP verify) get JSON error
+    // bodies such as {"success":false,"error":"..."} as a string: parse them
+    // so the message is shown, not the raw JSON.
+    if (typeof payload === "string") {
+      try {
+        payload = JSON.parse(payload);
+      } catch {
+        // plain-text message
+      }
+    }
     if (typeof payload === "string" && payload.length > 0) {
       return payload;
     }
