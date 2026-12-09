@@ -1,6 +1,7 @@
 "use client";
 
 import ToolIframe from "@/components/ToolIframe";
+import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 
 export const CS_TOOLS_BASE_URL = "https://cs.fabbuilder.com/tools/";
@@ -18,9 +19,9 @@ export default function FabToolFrame({ tool, baseUrl = CS_TOOLS_BASE_URL }: FabT
     const timeoutId = window.setTimeout(() => {
       const jwt = window.localStorage.getItem("jwt");
       const tenantId = window.localStorage.getItem("tenantId");
-      const theme = window.localStorage.getItem("theme");
+      const theme = getStoredTheme();
 
-      setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=${theme || 'dark'}`);
+      setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=${theme}`);
     }, 0);
 
     return () => window.clearTimeout(timeoutId);

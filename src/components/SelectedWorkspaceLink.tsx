@@ -13,7 +13,8 @@ export default function SelectedWorkspaceLink() {
   const [workspaceName, setWorkspaceName] = useState("");
 
   useEffect(() => {
-    setWorkspaceName(getSelectedWorkspaceName());
+    const timeoutId = window.setTimeout(() => setWorkspaceName(getSelectedWorkspaceName()), 0);
+    return () => window.clearTimeout(timeoutId);
   }, [pathname]);
 
   if (!workspaceName) return null;
