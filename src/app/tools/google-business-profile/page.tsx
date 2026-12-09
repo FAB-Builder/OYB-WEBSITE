@@ -9,9 +9,9 @@ export default function GBPToolRoute() {
     const timeoutId = window.setTimeout(() => {
       const jwt = window.localStorage.getItem("jwt");
       const tenantId = window.localStorage.getItem("tenantId");
-
+      const theme = window.localStorage.getItem("theme");
       setIframeSrc(
-        `https://cs.fabbuilder.com/cs-app/gbp/?tenantId=${tenantId}&theme=polar-green&mode=light&showInApp=true&page=logs&token=${jwt}`,
+        `https://cs.fabbuilder.com/cs-app/gbp/?tenantId=${tenantId}&theme=${theme || 'dark'}&showInApp=true&page=logs&token=${jwt}`,
       );
     }, 0);
 

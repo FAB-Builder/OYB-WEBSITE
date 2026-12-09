@@ -9,9 +9,9 @@ export default function InstaToolRoute() {
     const timeoutId = window.setTimeout(() => {
       const jwt = window.localStorage.getItem("jwt");
       const tenantId = window.localStorage.getItem("tenantId");
-
+      const theme = window.localStorage.getItem("theme");
       setIframeSrc(
-        `https://cs.fabbuilder.com/cs-app/instagram/?tenantId=${tenantId}&theme=polar-green&mode=light&showInApp=true&token=${jwt}`,
+        `https://cs.fabbuilder.com/cs-app/instagram/?tenantId=${tenantId}&theme=${theme || 'dark'}&mode=light&showInApp=true&token=${jwt}`,
       );
     }, 0);
 

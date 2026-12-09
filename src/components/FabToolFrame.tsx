@@ -17,8 +17,9 @@ export default function FabToolFrame({ tool, baseUrl = CS_TOOLS_BASE_URL }: FabT
     const timeoutId = window.setTimeout(() => {
       const jwt = window.localStorage.getItem("jwt");
       const tenantId = window.localStorage.getItem("tenantId");
+      const theme = window.localStorage.getItem("theme");
 
-      setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=dark`);
+      setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=${theme || 'dark'}`);
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
