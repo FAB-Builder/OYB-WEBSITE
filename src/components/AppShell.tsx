@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import AppFooter from "@/components/AppFooter";
 import AppHeader from "@/components/AppHeader";
+import AuthGuard from "@/components/AuthGuard";
 import WorkflowLocaleProvider from "@/components/WorkflowLocaleProvider";
 
 // AppHeader is fixed (h-16), so offset content by pt-16.
@@ -13,10 +14,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const isToolPage = /^\/tools\/[^/]+/.test(pathname ?? "");
 
   return (
-    <WorkflowLocaleProvider>
-      <AppHeader />
-      <div className="pt-16">{children}</div>
-      {!isToolPage && <AppFooter />}
-    </WorkflowLocaleProvider>
+    <AuthGuard>
+      <WorkflowLocaleProvider>
+        <AppHeader />
+        <div className="pt-16">{children}</div>
+        {!isToolPage && <AppFooter />}
+      </WorkflowLocaleProvider>
+    </AuthGuard>
   );
 }

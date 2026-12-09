@@ -25,6 +25,7 @@ import DemoStatusSection from "@/components/pages/DemoStatusSection";
 import FeatureVisual, { type FeatureVisualKind } from "@/components/home/FeatureVisual";
 
 import { useLocale, useTranslations } from "@/i18n/client";
+import { useRedirectIfAuthenticated } from "@/hooks/useRedirectIfAuthenticated";
 import { ctaEvent } from "@/lib/analytics";
 import { TrackedButton } from "@/components/analytics/withTracking";
 import Header from "../Header";
@@ -74,6 +75,8 @@ const HomePage = () => {
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
   const signupHref = `/${locale}/auth/signup`;
+
+  useRedirectIfAuthenticated();
 
   useEffect(() => {
     document.documentElement.lang = locale;

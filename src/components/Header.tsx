@@ -8,6 +8,7 @@ import localeManifest from "../../public/locales/manifest.json";
 import Link from "next/link";
 import Image from "next/image";
 import { trackCtaClick, trackLanguageChange, trackLinkClick } from "@/lib/analytics";
+import { getAppHomePath } from "@/lib/authSession";
 
 const navItems = ["features", "how", "who", "why", "faq"] as const;
 
@@ -68,7 +69,7 @@ const Header = ({ onNavClick, localeOverride }: HeaderProps) => {
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('preferredLocale', locale);
       trackCtaClick('sign_in', 'header', t('header.signIn'), () => {
-        window.location.href = `/${locale}/auth/signin`;
+        window.location.href = getAppHomePath() ?? `/${locale}/auth/signin`;
       });
     }
   };

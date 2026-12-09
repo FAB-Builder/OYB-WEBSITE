@@ -1,5 +1,6 @@
 "use client";
 
+import ToolIframe from "@/components/ToolIframe";
 import { useEffect, useState } from "react";
 
 export const CS_TOOLS_BASE_URL = "https://cs.fabbuilder.com/tools/";
@@ -26,6 +27,6 @@ export default function FabToolFrame({ tool, baseUrl = CS_TOOLS_BASE_URL }: FabT
   }, [tool, baseUrl]);
 
   return (
-    <>{iframeSrc && <iframe src={iframeSrc} className="block w-full h-[calc(100dvh-4rem)]" />}</>
+    <ToolIframe src={iframeSrc} />
   );
 }

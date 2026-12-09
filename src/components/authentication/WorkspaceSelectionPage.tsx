@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { useTranslations } from "@/i18n/client";
 import { API_HOST } from "@/lib/constants";
+import { getSignInPath } from "@/lib/authSession";
+import { getWorkspaceName } from "@/lib/selectedWorkspace";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Building2 } from "lucide-react";
@@ -22,12 +24,7 @@ function getTenants(profile: unknown): unknown[] {
 }
 
 function getWorkspaceLabel(tenant: unknown, index: number, t: (key: string) => string): string {
-	const record = asRecord(tenant);
-	const nestedTenant = asRecord(record?.tenant);
-	const label = nestedTenant?.name;
-	return typeof label === "string" && label.trim()
-		? label
-		: t("workspace.number").replace("{number}", String(index + 1));
+	return getWorkspaceName(tenant) || t("workspace.number").replace("{number}", String(index + 1));
 }
 
 function getWorkspaceValue(tenant: unknown): string {
@@ -117,8 +114,7 @@ export default function WorkspaceSelectionPage() {
 
 		const jwt = window.localStorage.getItem("jwt");
 		if (!jwt) {
-			const locale = window.localStorage.getItem("preferredLocale") === "sv" ? "sv" : "en";
-			router.push(`/${locale}/auth/signin`);
+			router.push(getSignInPath());
 			return;
 		}
 

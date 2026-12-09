@@ -1,5 +1,6 @@
 "use client";
 
+import ToolIframe from "@/components/ToolIframe";
 import { useEffect, useState } from "react";
 
 export default function GBPToolRoute() {
@@ -11,7 +12,7 @@ export default function GBPToolRoute() {
       const tenantId = window.localStorage.getItem("tenantId");
       const theme = window.localStorage.getItem("theme");
       setIframeSrc(
-        `https://cs.fabbuilder.com/cs-app/gbp/?tenantId=${tenantId}&theme=${theme || 'dark'}&showInApp=true&page=logs&token=${jwt}`,
+        `https://cs.fabbuilder.com/cs-app/gbp/?tenantId=${tenantId}&theme=polar-green&mode=${theme || 'dark'}&showInApp=true&page=logs&token=${jwt}`,
       );
     }, 0);
 
@@ -19,6 +20,6 @@ export default function GBPToolRoute() {
   }, []);
 
   return (
-    <>{iframeSrc && <iframe src={iframeSrc} className="block w-full h-[calc(100dvh-4rem)]" />}</>
+    <ToolIframe src={iframeSrc} />
   );
 }

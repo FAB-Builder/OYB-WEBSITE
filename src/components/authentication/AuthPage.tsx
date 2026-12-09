@@ -7,6 +7,7 @@ import axios from "axios";
 import { Check, Mail, MessageCircle, X } from "lucide-react";
 import { useLocale, useTranslations } from "@/i18n/client";
 import { API_HOST } from "@/lib/constants";
+import { useRedirectIfAuthenticated } from "@/hooks/useRedirectIfAuthenticated";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -110,6 +111,8 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   const [resendIn, setResendIn] = useState(0);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useRedirectIfAuthenticated();
 
   useEffect(() => {
     if (resendIn <= 0) return;

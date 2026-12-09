@@ -3,6 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { trackLinkClick } from "@/lib/analytics";
+import SignOutButton from "@/components/SignOutButton";
+import SelectedWorkspaceLink from "@/components/SelectedWorkspaceLink";
 
 const AppHeader = () => {
   return (
@@ -18,6 +20,10 @@ const AppHeader = () => {
           >
             <Image src="/logo-mark.svg" alt="OYB – Own Your Brand" width={88} height={30} className="h-7 w-auto" priority />
           </Link>
+          <div className="flex items-center gap-4">
+            <SelectedWorkspaceLink />
+            <SignOutButton />
+          </div>
         </div>
       </div>
     </header>

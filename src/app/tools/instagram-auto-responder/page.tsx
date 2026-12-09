@@ -1,5 +1,6 @@
 "use client";
 
+import ToolIframe from "@/components/ToolIframe";
 import { useEffect, useState } from "react";
 
 export default function InstaToolRoute() {
@@ -19,6 +20,6 @@ export default function InstaToolRoute() {
   }, []);
 
   return (
-    <>{iframeSrc && <iframe src={iframeSrc} className="block w-full h-[calc(100dvh-4rem)]" />}</>
+    <ToolIframe src={iframeSrc} />
   );
 }

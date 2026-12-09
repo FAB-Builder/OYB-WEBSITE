@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, CalendarDays, FileText, Filter, Globe, IdCard, MapPin, Megaphone, MessageCircle, MessageSquare, MonitorPlay, Presentation, Sparkles, ThumbsUp, Video, Workflow } from "lucide-react";
 import { useLocale, useTranslations } from "@/i18n/client";
+import { getWorkspaceName, readSelectedWorkspace } from "@/lib/selectedWorkspace";
 
 const tools = [
   {
@@ -84,18 +85,6 @@ const tools = [
   },
 ] as const;
 
-function getRecord(value: unknown): Record<string, unknown> | null {
-  return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
-}
-
-function getTenantName(tenant: unknown): string {
-  const record = getRecord(tenant);
-  const tenantRecord = getRecord(record?.tenant);
-  const nestedTenantRecord = getRecord(tenantRecord?.tenant);
-  const name = nestedTenantRecord?.name;
-  return typeof name === "string" ? name : "";
-}
-
 export default function ToolSelectionPage() {
   const t = useTranslations();
   const locale = useLocale();
@@ -104,19 +93,12 @@ export default function ToolSelectionPage() {
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
-      const storedTenant = window.localStorage.getItem("selectedTenant");
-      if (!storedTenant) {
+      const selectedWorkspace = readSelectedWorkspace();
+      if (!selectedWorkspace) {
         router.replace("/workspaces");
         return;
       }
-
-      try {
-        setWorkspaceName(getTenantName(JSON.parse(storedTenant)));
-      } catch {
-        window.localStorage.removeItem("selectedTenant");
-        window.localStorage.removeItem("tenantId");
-        router.replace("/workspaces");
-      }
+      setWorkspaceName(getWorkspaceName(selectedWorkspace));
     }, 0);
 
     return () => window.clearTimeout(timeoutId);

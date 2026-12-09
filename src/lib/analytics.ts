@@ -51,7 +51,7 @@ export const trackEvent = (name: string, params: GtagParams = {}, onDone?: () =>
   window.gtag("event", name, { ...params, transport_type: "beacon", event_callback: finish });
 };
 
-export type CtaName = "start_free" | "book_demo" | "contact_sales" | "sign_in";
+export type CtaName = "start_free" | "book_demo" | "contact_sales" | "sign_in" | "sign_out";
 
 /** Primary conversion buttons: sign up, book demo, contact sales. */
 export const ctaEvent = (cta: CtaName, location: string, label: string): TrackingEvent => ({
