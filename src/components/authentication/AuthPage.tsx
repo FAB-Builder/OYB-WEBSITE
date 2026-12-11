@@ -11,6 +11,7 @@ import { useRedirectIfAuthenticated } from "@/hooks/useRedirectIfAuthenticated";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 
 type AuthMode = "sign-in" | "sign-up";
 type AuthMethod = "email" | "whatsapp";
@@ -354,9 +355,10 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">{t("auth.password")}</Label>
-              <Input
+              <PasswordInput
                 id="password"
-                type="password"
+                showLabel={t("auth.showPassword")}
+                hideLabel={t("auth.hidePassword")}
                 name="password"
                 autoComplete={isSignUp ? "new-password" : "current-password"}
                 required
@@ -384,9 +386,10 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
             {isSignUp && (
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">{t("auth.confirmPassword")}</Label>
-                <Input
+                <PasswordInput
                   id="confirmPassword"
-                  type="password"
+                  showLabel={t("auth.showPassword")}
+                  hideLabel={t("auth.hidePassword")}
                   name="confirmPassword"
                   autoComplete="new-password"
                   required

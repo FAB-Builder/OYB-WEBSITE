@@ -100,6 +100,8 @@
     "firstName": "Förnamn",
     "lastName": "Efternamn",
     "confirmPassword": "Bekräfta lösenord",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
     "firstNameRequired": "Förnamn krävs.",
     "emailInvalid": "Ange en giltig e-postadress.",
     "passwordWeak": "Lösenordet uppfyller inte alla krav nedan.",
