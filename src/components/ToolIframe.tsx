@@ -10,8 +10,15 @@ export default function ToolIframe({ src }: { src: string | null }) {
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      let data = JSON.parse(event.data);
-      const action = data ? data?.action : null;
+      let data = event.data;
+      if (typeof data === "string") {
+        try {
+          data = JSON.parse(data);
+        } catch {
+          return;
+        }
+      }
+      const action = data?.action;
       if (action === "BACK_TO_HOME") {
         router.push("/tools");
       }
