@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CalendarDays, FileText, Filter, Globe, IdCard, MapPin, Megaphone, MessageCircle, MessageSquare, MonitorPlay, Presentation, Sparkles, ThumbsUp, Video, Workflow } from "lucide-react";
+import { ArrowRight, BarChart3, CalendarDays, FileText, Filter, Globe, IdCard, MapPin, Megaphone, MessageCircle, MessageSquare, MonitorPlay, Presentation, QrCode, Sparkles, ThumbsUp, Video, Workflow } from "lucide-react";
 import { useLocale, useTranslations } from "@/i18n/client";
 import { getWorkspaceName, readSelectedWorkspace } from "@/lib/selectedWorkspace";
 
@@ -82,6 +82,16 @@ const tools = [
     slug: "social-cards",
     translationKey: "socialCards",
     Icon: IdCard,
+  },
+  {
+    slug: "engagement-qr-codes",
+    translationKey: "engagementQrCodes",
+    Icon: QrCode,
+  },
+  {
+    slug: "brand-analytics",
+    translationKey: "brandAnalytics",
+    Icon: BarChart3,
   },
 ] as const;
 

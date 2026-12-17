@@ -221,6 +221,14 @@
     "socialCards": {
       "title": "Social Cards",
       "description": "Design share images for social media and link previews."
+    },
+    "engagementQrCodes": {
+      "title": "Engagement QR Codes",
+      "description": "Create QR codes that make it easy to engage with your audience."
+    },
+    "brandAnalytics": {
+      "title": "Brand Analytics",
+      "description": "Track and understand your brand's performance."
     }
   },
   "toolPage": {

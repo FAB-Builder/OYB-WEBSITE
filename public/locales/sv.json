@@ -221,6 +221,14 @@
     "socialCards": {
       "title": "Sociala kort",
       "description": "Designa delningsbilder för sociala medier och länkförhandsvisningar."
+    },
+    "engagementQrCodes": {
+      "title": "QR-koder för engagemang",
+      "description": "Skapa QR-koder som gör det enkelt att engagera din målgrupp."
+    },
+    "brandAnalytics": {
+      "title": "Varumärkesanalys",
+      "description": "Följ och förstå ditt varumärkes resultat."
     }
   },
   "toolPage": {
