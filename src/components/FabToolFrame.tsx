@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 export const CS_TOOLS_BASE_URL = "https://cs.fabbuilder.com/tools/";
 export const PAGEPILOT_TOOLS_BASE_URL = "https://pagepilot.fabbuilder.com/tools/";
+export const ANALYTICS_TOOLS_BASE_URL = "https://analytics.fabbuilder.com";
 
 type FabToolFrameProps = {
   tool: string;
@@ -14,7 +15,6 @@ type FabToolFrameProps = {
 
 export default function FabToolFrame({ tool, baseUrl = CS_TOOLS_BASE_URL }: FabToolFrameProps) {
   const [iframeSrc, setIframeSrc] = useState<string | null>(null);
-
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       const jwt = window.localStorage.getItem("jwt");
