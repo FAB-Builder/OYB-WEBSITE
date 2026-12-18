@@ -1,5 +1,5 @@
-import FabToolFrame, { PAGEPILOT_TOOLS_BASE_URL } from "@/components/FabToolFrame";
+import PagePilotToolFrame from "@/components/PagePilotToolFrame";
 
 export default function SocialCardsToolRoute() {
-  return <FabToolFrame tool="social-card" baseUrl={PAGEPILOT_TOOLS_BASE_URL} />;
+  return <PagePilotToolFrame tool="social-card" />;
 }

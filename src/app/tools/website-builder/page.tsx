@@ -1,5 +1,5 @@
-import FabToolFrame, { PAGEPILOT_TOOLS_BASE_URL } from "@/components/FabToolFrame";
+import PagePilotToolFrame from "@/components/PagePilotToolFrame";
 
 export default function WebsiteBuilderToolRoute() {
-  return <FabToolFrame tool="websites" baseUrl={PAGEPILOT_TOOLS_BASE_URL} />;
+  return <PagePilotToolFrame tool="websites"  />;
 }

@@ -5,8 +5,6 @@ import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 
 export const CS_TOOLS_BASE_URL = "https://cs.fabbuilder.com/tools/";
-export const PAGEPILOT_TOOLS_BASE_URL = "https://pagepilot.fabbuilder.com/tools/";
-export const ANALYTICS_TOOLS_BASE_URL = "https://analytics.fabbuilder.com/tools/";
 
 type FabToolFrameProps = {
   tool: string;

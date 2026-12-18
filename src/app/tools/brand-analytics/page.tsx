@@ -1,5 +1,5 @@
-import FabToolFrame, { ANALYTICS_TOOLS_BASE_URL } from "@/components/FabToolFrame";
+import AnalyticsToolFrame from "@/components/AnalticsToolframe";
 
 export default function BrandAnalyticsToolRoute() {
-  return <FabToolFrame tool="brand-analytics" baseUrl={ANALYTICS_TOOLS_BASE_URL} />;
+  return <AnalyticsToolFrame tool="brand-analytics" />;
 }

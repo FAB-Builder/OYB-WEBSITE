@@ -22,6 +22,20 @@ export function readSelectedWorkspace(): unknown {
   }
 }
 
+function readSelectedTenantRecord(): Record<string, unknown> | null {
+  return asRecord(asRecord(readSelectedWorkspace())?.tenant);
+}
+
+export function getSelectedPagePilotTenantId(): string {
+  const id = asRecord(readSelectedTenantRecord()?.pagepilot)?.tenantId;
+  return typeof id === "string" ? id : "";
+}
+
+export function getSelectedAnalyticsTenantId(): string {
+  const id = readSelectedTenantRecord()?.analytics;
+  return typeof id === "string" ? id : "";
+}
+
 export function getSelectedWorkspaceName(): string {
   return getWorkspaceName(readSelectedWorkspace());
 }
