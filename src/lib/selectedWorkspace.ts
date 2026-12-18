@@ -27,7 +27,8 @@ function readSelectedTenantRecord(): Record<string, unknown> | null {
 }
 
 export function getSelectedPagePilotTenantId(): string {
-  const id = asRecord(readSelectedTenantRecord()?.pagepilot)?.tenantId || asRecord(readSelectedTenantRecord()?.pagepilot);
+  const pagepilot = readSelectedTenantRecord()?.pagepilot;
+  const id = typeof pagepilot === "string" ? pagepilot : asRecord(pagepilot)?.tenantId;
   return typeof id === "string" ? id : "";
 }
 
