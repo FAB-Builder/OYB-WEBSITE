@@ -1,5 +1,5 @@
-import FabToolFrame from "@/components/FabToolFrame";
+import FormBuilderToolFrame from "@/components/FormBuilderToolFrame";
 
 export default function LeadFormsToolRoute() {
-  return <FabToolFrame tool="lead-forms" />;
+  return <FormBuilderToolFrame />;
 }
