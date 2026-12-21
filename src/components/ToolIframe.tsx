@@ -5,7 +5,12 @@ import { useEffect } from "react";
 
 const TOOL_IFRAME_PERMISSIONS = "microphone; clipboard-read; clipboard-write";
 
-export default function ToolIframe({ src }: { src: string | null }) {
+type ToolIframeProps = {
+  src: string | null;
+  onLoad?: (event: React.SyntheticEvent<HTMLIFrameElement>) => void;
+};
+
+export default function ToolIframe({ src, onLoad }: ToolIframeProps) {
   const router = useRouter();
 
   useEffect(() => {
@@ -29,5 +34,5 @@ export default function ToolIframe({ src }: { src: string | null }) {
   }, [router]);
 
   if (!src) return null;
-  return <iframe src={src} allow={TOOL_IFRAME_PERMISSIONS} className="block w-full h-[calc(100dvh-4rem)]" />;
+  return <iframe src={src} allow={TOOL_IFRAME_PERMISSIONS} onLoad={onLoad} className="block w-full h-[calc(100dvh-4rem)]" />;
 }

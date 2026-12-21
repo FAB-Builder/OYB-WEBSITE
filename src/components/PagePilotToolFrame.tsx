@@ -1,7 +1,7 @@
 "use client";
 
 import ToolIframe from "@/components/ToolIframe";
-import { getSelectedPagePilotTenantId } from "@/lib/selectedWorkspace";
+import { getSelectedPagePilotTenantId, readSelectedWorkspace } from "@/lib/selectedWorkspace";
 import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 
@@ -27,7 +27,14 @@ export default function PagePilotToolFrame({ tool, baseUrl = PAGEPILOT_TOOLS_BAS
         return () => window.clearTimeout(timeoutId);
     }, [tool, baseUrl]);
 
+    const sendSelectedTenant = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+        event.currentTarget.contentWindow?.postMessage(
+            { action: "SET_SELECTED_TENANT", selectedTenant: readSelectedWorkspace() },
+            new URL(baseUrl).origin,
+        );
+    };
+
     return (
-        <ToolIframe src={iframeSrc} />
+        <ToolIframe src={iframeSrc} onLoad={sendSelectedTenant} />
     );
 }
