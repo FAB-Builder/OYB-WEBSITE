@@ -33,7 +33,8 @@ export function getSelectedPagePilotTenantId(): string {
 }
 
 export function getSelectedAnalyticsTenantId(): string {
-  const id = readSelectedTenantRecord()?.analytics;
+  const analytics = readSelectedTenantRecord()?.analytics;
+  const id = typeof analytics === "string" ? analytics : asRecord(analytics)?.tenantId;
   return typeof id === "string" ? id : "";
 }
 
