@@ -41,6 +41,10 @@ const toolMeta: Record<string, { title: string; description: string }> = {
     title: "Lead Forms",
     description: "Create forms that capture and qualify new leads.",
   },
+  invoicing: {
+    title: "Invoice Reminders",
+    description: "Send automatic payment reminders for unpaid invoices.",
+  },
   "website-builder": {
     title: "Website Builder",
     description: "Design and publish websites for your business.",

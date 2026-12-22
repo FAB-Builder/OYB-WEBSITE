@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BarChart3, CalendarDays, FileText, Filter, Globe, IdCard, MapPin, Megaphone, MessageCircle, MessageSquare, MonitorPlay, Presentation, QrCode, Sparkles, ThumbsUp, Video, Workflow } from "lucide-react";
+import { ArrowRight, BarChart3, CalendarDays, FileText, Filter, Globe, IdCard, MapPin, Megaphone, MessageCircle, MessageSquare, MonitorPlay, Presentation, QrCode, Receipt, Sparkles, ThumbsUp, Video, Workflow } from "lucide-react";
 import { useLocale, useTranslations } from "@/i18n/client";
 import { getWorkspaceName, readSelectedWorkspace } from "@/lib/selectedWorkspace";
 
@@ -57,6 +57,11 @@ const tools = [
     slug: "lead-forms",
     translationKey: "leadForms",
     Icon: FileText,
+  },
+  {
+    slug: "invoicing",
+    translationKey: "invoiceReminders",
+    Icon: Receipt,
   },
   {
     slug: "website-builder",
