@@ -1,11 +1,9 @@
 "use client";
 
+import { FORM_BUILDER_FE_BASE_URL } from "@/components/FormBuilderToolFrame";
 import ToolIframe from "@/components/ToolIframe";
 import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
-
-// Firebase Hosting on cs.fabbuilder.com redirects this to cs-app-form-builder-fe.web.app.
-export const FORM_BUILDER_FE_BASE_URL = "https://cs.fabbuilder.com/cs-app/form-builder-fe";
 
 export default function QrFormBuilderToolFrame() {
   const [iframeSrc, setIframeSrc] = useState<string | null>(null);
