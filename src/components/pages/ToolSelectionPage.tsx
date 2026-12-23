@@ -92,6 +92,7 @@ const tools = [
     slug: "engagement-qr-codes",
     translationKey: "engagementQrCodes",
     Icon: QrCode,
+    externalHref: "https://portal.wapas.io/promotions/qr-forms",
   },
   {
     slug: "brand-analytics",
@@ -138,22 +139,28 @@ export default function ToolSelectionPage() {
         </div>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2">
-          {tools.map(({ slug, translationKey, Icon }) => (
-            <Link
-              key={slug}
-              href={`/tools/${slug}`}
-              className="group flex min-h-48 flex-col border border-black/10 bg-white p-6 shadow-[0_12px_36px_rgba(35,49,39,0.06)] transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span className="flex h-11 w-11 items-center justify-center bg-primary/10 text-primary">
-                <Icon aria-hidden="true" className="h-5 w-5" />
-              </span>
-              <span className="mt-5 flex items-center justify-between gap-4">
-                <span className="text-lg font-semibold text-[#202820]">{t(`tools.${translationKey}.title`)}</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
-              </span>
-              <span className="mt-2 text-sm text-muted-foreground">{t(`tools.${translationKey}.description`)}</span>
-            </Link>
-          ))}
+          {tools.map((tool) => {
+            const { slug, translationKey, Icon } = tool;
+            const externalHref = "externalHref" in tool ? tool.externalHref : undefined;
+            return (
+              <Link
+                key={slug}
+                href={externalHref ?? `/tools/${slug}`}
+                target={externalHref ? "_blank" : undefined}
+                rel={externalHref ? "noopener noreferrer" : undefined}
+                className="group flex min-h-48 flex-col border border-black/10 bg-white p-6 shadow-[0_12px_36px_rgba(35,49,39,0.06)] transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span className="flex h-11 w-11 items-center justify-center bg-primary/10 text-primary">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <span className="mt-5 flex items-center justify-between gap-4">
+                  <span className="text-lg font-semibold text-[#202820]">{t(`tools.${translationKey}.title`)}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+                </span>
+                <span className="mt-2 text-sm text-muted-foreground">{t(`tools.${translationKey}.description`)}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </main>
