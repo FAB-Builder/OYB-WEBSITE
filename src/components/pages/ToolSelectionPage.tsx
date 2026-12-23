@@ -60,7 +60,7 @@ const tools = [
   },
   {
     slug: "invoicing",
-    translationKey: "invoiceReminders",
+    translationKey: "invoicing",
     Icon: Receipt,
   },
   {

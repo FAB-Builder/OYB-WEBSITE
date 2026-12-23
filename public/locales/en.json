@@ -230,9 +230,9 @@
       "title": "Brand Analytics",
       "description": "Track and understand your brand's performance."
     },
-    "invoiceReminders": {
-      "title": "Invoice Reminders",
-      "description": "Send automatic payment reminders for unpaid invoices."
+    "invoicing": {
+      "title": "Invoicing",
+      "description": "Invoices, customers and reports, with automatic payment reminders for unpaid invoices."
     }
   },
   "toolPage": {
@@ -284,8 +284,8 @@
     "socialCards": {
       "description": "Your Social Cards tool is ready to open."
     },
-    "invoiceReminders": {
-      "description": "Your Invoice Reminders tool is ready to open."
+    "invoicing": {
+      "description": "Your Invoicing tool is ready to open."
     }
   },
   "header": {

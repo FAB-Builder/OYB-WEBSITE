@@ -230,9 +230,9 @@
       "title": "Varumärkesanalys",
       "description": "Följ och förstå ditt varumärkes resultat."
     },
-    "invoiceReminders": {
-      "title": "Fakturapåminnelser",
-      "description": "Skicka automatiska betalningspåminnelser för obetalda fakturor."
+    "invoicing": {
+      "title": "Fakturering",
+      "description": "Fakturor, kunder och rapporter, med automatiska betalningspåminnelser för obetalda fakturor."
     }
   },
   "toolPage": {
@@ -284,8 +284,8 @@
     "socialCards": {
       "description": "Ditt verktyg för sociala kort är redo att öppnas."
     },
-    "invoiceReminders": {
-      "description": "Ditt verktyg för fakturapåminnelser är redo att öppnas."
+    "invoicing": {
+      "description": "Ditt faktureringsverktyg är redo att öppnas."
     }
   },
   "header": {
