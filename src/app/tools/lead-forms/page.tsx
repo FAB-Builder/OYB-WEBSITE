@@ -1,5 +1,5 @@
 import FormBuilderToolFrame from "@/components/FormBuilderToolFrame";
 
 export default function LeadFormsToolRoute() {
-  return <FormBuilderToolFrame />;
+  return <FormBuilderToolFrame module="forms" />;
 }
