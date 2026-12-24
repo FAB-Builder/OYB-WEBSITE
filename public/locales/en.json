@@ -202,6 +202,10 @@
       "title": "Lead Forms",
       "description": "Create forms that capture and qualify new leads."
     },
+    "bookings": {
+      "title": "Bookings",
+      "description": "Create booking forms and manage all your bookings in one place."
+    },
     "websiteBuilder": {
       "title": "Website Builder",
       "description": "Design and publish websites for your business."
@@ -268,6 +272,9 @@
     },
     "leadForms": {
       "description": "Your Lead Forms tool is ready to open."
+    },
+    "bookings": {
+      "description": "Your Bookings tool is ready to open."
     },
     "websiteBuilder": {
       "description": "Your Website Builder tool is ready to open."
