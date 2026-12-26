@@ -10,7 +10,7 @@ const FORM_BUILDER_FE_BASE_URL =
 
 type FormBuilderToolFrameProps = {
   page?: "forms" | "qr-forms" | "booking-forms";
-  module?: "forms" | "booking";
+  module: "leadForms" | "qrLoyalty" | "bookingForms";
 };
 
 export default function FormBuilderToolFrame({ page = "forms", module: appModule }: FormBuilderToolFrameProps) {
@@ -26,7 +26,7 @@ export default function FormBuilderToolFrame({ page = "forms", module: appModule
       if (colourTheme) params.set("theme", colourTheme);
       params.set("crmTenantId", tenantId);
       params.set("crmJwtToken", jwt);
-      if (appModule) params.set("module", appModule);
+      params.set("module", appModule);
 
       setIframeSrc(`${FORM_BUILDER_FE_BASE_URL}/tenant/${encodeURIComponent(tenantId)}/${page}?${params}`);
     }, 0);
