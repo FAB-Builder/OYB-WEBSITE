@@ -41,6 +41,10 @@ const toolMeta: Record<string, { title: string; description: string }> = {
     title: "Lead Forms",
     description: "Create forms that capture and qualify new leads.",
   },
+  bookings: {
+    title: "Bookings",
+    description: "Create booking forms and manage all your bookings in one place.",
+  },
   invoicing: {
     title: "Invoicing",
     description:
