@@ -5,8 +5,7 @@ import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 // Firebase Hosting on cs.fabbuilder.com redirects this to cs-app-form-builder-fe.web.app.
 // Use the final origin, not the cs.fabbuilder.com redirect: iframe `allow` grants (clipboard) apply only to the src origin.
-const FORM_BUILDER_FE_BASE_URL =
-  process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://cs-app-form-builder-fe.web.app";
+const FORM_BUILDER_FE_BASE_URL = "https://cs-app-form-builder-fe.web.app";
 
 type FormBuilderToolFrameProps = {
   page?: "forms" | "qr-forms" | "booking-forms";
