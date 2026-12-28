@@ -10,14 +10,9 @@ const FORM_BUILDER_FE_BASE_URL = "https://cs-app-form-builder-fe.web.app";
 type FormBuilderToolFrameProps = {
   page?: "forms" | "qr-forms" | "booking-forms";
   module: "leadForms" | "qrLoyalty" | "bookingForms";
-  hideSidebar?: boolean;
 };
 
-export default function FormBuilderToolFrame({
-  page = "forms",
-  module: appModule,
-  hideSidebar = false,
-}: FormBuilderToolFrameProps) {
+export default function FormBuilderToolFrame({ page = "forms", module: appModule }: FormBuilderToolFrameProps) {
   const [iframeSrc, setIframeSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,13 +26,12 @@ export default function FormBuilderToolFrame({
       params.set("crmTenantId", tenantId);
       params.set("crmJwtToken", jwt);
       params.set("module", appModule);
-      if (hideSidebar) params.set("hideSidebar", "true");
 
       setIframeSrc(`${FORM_BUILDER_FE_BASE_URL}/tenant/${encodeURIComponent(tenantId)}/${page}?${params}`);
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
-  }, [page, appModule, hideSidebar]);
+  }, [page, appModule]);
 
   return <ToolIframe src={iframeSrc} />;
 }
