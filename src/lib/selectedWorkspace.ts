@@ -1,3 +1,7 @@
+import axios from "axios";
+import { getStoredJwt } from "@/lib/authSession";
+import { API_HOST } from "@/lib/constants";
+
 function asRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
 }
@@ -24,6 +28,22 @@ export function readSelectedWorkspace(): unknown {
 
 function readSelectedTenantRecord(): Record<string, unknown> | null {
   return asRecord(asRecord(readSelectedWorkspace())?.tenant);
+}
+
+// PagePilot links its workspace on the CS tenant after selection, so the saved copy goes stale.
+export async function refreshSelectedWorkspace(): Promise<void> {
+  const selected = asRecord(readSelectedWorkspace());
+  const tenant = asRecord(selected?.tenant);
+  const jwt = getStoredJwt();
+  if (!selected || !tenant?.id || !jwt) return;
+
+  const { data } = await axios.get<unknown>(`${API_HOST}/api/tenant/${tenant.id}`, {
+    headers: { Authorization: `Bearer ${jwt}` },
+  });
+  const fresh = asRecord(data);
+  if (!fresh) return;
+
+  window.localStorage.setItem("selectedTenant", JSON.stringify({ ...selected, tenant: { ...tenant, ...fresh } }));
 }
 
 export function getSelectedPagePilotTenantId(): string {

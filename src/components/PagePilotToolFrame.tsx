@@ -1,7 +1,7 @@
 "use client";
 
 import ToolIframe from "@/components/ToolIframe";
-import { getSelectedPagePilotTenantId, readSelectedWorkspace } from "@/lib/selectedWorkspace";
+import { getSelectedPagePilotTenantId, readSelectedWorkspace, refreshSelectedWorkspace } from "@/lib/selectedWorkspace";
 import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 
@@ -16,15 +16,22 @@ export default function PagePilotToolFrame({ tool, baseUrl = PAGEPILOT_TOOLS_BAS
     const [iframeSrc, setIframeSrc] = useState<string | null>(null);
 
     useEffect(() => {
-        const timeoutId = window.setTimeout(() => {
-            const jwt = window.localStorage.getItem("jwt");
-            const tenantId = getSelectedPagePilotTenantId();
-            const theme = getStoredTheme();
+        let cancelled = false;
 
-            setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=${theme}`);
-        }, 0);
+        refreshSelectedWorkspace()
+            .catch(() => undefined)
+            .then(() => {
+                if (cancelled) return;
+                const jwt = window.localStorage.getItem("jwt");
+                const tenantId = getSelectedPagePilotTenantId();
+                const theme = getStoredTheme();
 
-        return () => window.clearTimeout(timeoutId);
+                setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=${theme}`);
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, [tool, baseUrl]);
 
     const sendSelectedTenant = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
