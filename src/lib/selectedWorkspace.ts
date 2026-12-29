@@ -46,6 +46,11 @@ export async function refreshSelectedWorkspace(): Promise<void> {
   window.localStorage.setItem("selectedTenant", JSON.stringify({ ...selected, tenant: { ...tenant, ...fresh } }));
 }
 
+export function getSelectedTenantId(): string {
+  const id = readSelectedTenantRecord()?.id;
+  return typeof id === "string" ? id : "";
+}
+
 export function getSelectedPagePilotTenantId(): string {
   const pagepilot = readSelectedTenantRecord()?.pagepilot;
   const id = typeof pagepilot === "string" ? pagepilot : asRecord(pagepilot)?.tenantId;
