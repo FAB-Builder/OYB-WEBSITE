@@ -203,7 +203,7 @@
       "description": "Skapa formulär som fångar och kvalificerar nya leads."
     },
     "bookings": {
-      "title": "Bokningar",
+      "title": "Min kalender",
       "description": "Skapa bokningsformulär och hantera alla dina bokningar på ett ställe."
     },
     "websiteBuilder": {
@@ -274,7 +274,7 @@
       "description": "Ditt Leadformulär-verktyg är redo att öppnas."
     },
     "bookings": {
-      "description": "Ditt Bokningar-verktyg är redo att öppnas."
+      "description": "Ditt Min kalender-verktyg är redo att öppnas."
     },
     "websiteBuilder": {
       "description": "Ditt Webbplatsbyggare-verktyg är redo att öppnas."

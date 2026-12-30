@@ -203,7 +203,7 @@
       "description": "Create forms that capture and qualify new leads."
     },
     "bookings": {
-      "title": "Bookings",
+      "title": "My Calendar",
       "description": "Create booking forms and manage all your bookings in one place."
     },
     "websiteBuilder": {
@@ -274,7 +274,7 @@
       "description": "Your Lead Forms tool is ready to open."
     },
     "bookings": {
-      "description": "Your Bookings tool is ready to open."
+      "description": "Your My Calendar tool is ready to open."
     },
     "websiteBuilder": {
       "description": "Your Website Builder tool is ready to open."

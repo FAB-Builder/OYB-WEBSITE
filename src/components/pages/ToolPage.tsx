@@ -42,7 +42,7 @@ const toolMeta: Record<string, { title: string; description: string }> = {
     description: "Create forms that capture and qualify new leads.",
   },
   bookings: {
-    title: "Bookings",
+    title: "My Calendar",
     description: "Create booking forms and manage all your bookings in one place.",
   },
   invoicing: {
