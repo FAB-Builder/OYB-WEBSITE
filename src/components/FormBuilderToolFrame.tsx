@@ -26,6 +26,7 @@ export default function FormBuilderToolFrame({ page = "forms", module: appModule
       params.set("crmTenantId", tenantId);
       params.set("crmJwtToken", jwt);
       params.set("module", appModule);
+      params.set("showHelpAndSupport", "true");
 
       setIframeSrc(`${FORM_BUILDER_FE_BASE_URL}/tenant/${encodeURIComponent(tenantId)}/${page}?${params}`);
     }, 0);
