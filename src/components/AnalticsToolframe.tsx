@@ -1,11 +1,18 @@
 "use client";
 
 import ToolIframe from "@/components/ToolIframe";
-import { getSelectedAnalyticsTenantId } from "@/lib/selectedWorkspace";
+import {
+    getSelectedAnalyticsTenantId,
+    getSelectedTenantId,
+    refreshSelectedWorkspace,
+} from "@/lib/selectedWorkspace";
 import { getStoredTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 
-export const ANALYTICS_TOOLS_BASE_URL = "https://analytics.fabbuilder.com/tools/";
+export const ANALYTICS_TOOLS_BASE_URL =
+    process.env.NODE_ENV === "development"
+        ? "http://localhost:3000/tools/"
+        : "https://analytics.fabbuilder.com/tools/";
 
 type AnalyticsToolFrame = {
     tool: string;
@@ -16,15 +23,23 @@ export default function AnalyticsToolFrame({ tool, baseUrl = ANALYTICS_TOOLS_BAS
     const [iframeSrc, setIframeSrc] = useState<string | null>(null);
 
     useEffect(() => {
-        const timeoutId = window.setTimeout(() => {
-            const jwt = window.localStorage.getItem("jwt");
-            const tenantId = getSelectedAnalyticsTenantId();
-            const theme = getStoredTheme();
+        let cancelled = false;
 
-            setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&theme=${theme}`);
-        }, 0);
+        refreshSelectedWorkspace()
+            .catch(() => undefined)
+            .then(() => {
+                if (cancelled) return;
+                const jwt = window.localStorage.getItem("jwt");
+                const tenantId = getSelectedAnalyticsTenantId();
+                const csTenantId = getSelectedTenantId();
+                const theme = getStoredTheme();
 
-        return () => window.clearTimeout(timeoutId);
+                setIframeSrc(`${baseUrl}${tool}/?authToken=${jwt}&tid=${tenantId}&csTid=${csTenantId}&mode=${theme}`);
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, [tool, baseUrl]);
 
     return (
